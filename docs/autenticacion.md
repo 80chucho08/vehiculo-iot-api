@@ -69,7 +69,7 @@
 | `GET /api/catalogo` | público | 200 modelos publicados con su unidad de exhibición y disponibilidad (sin datos de compradores) |
 | `POST /api/invitado/sesiones` `{id_vehiculo, acepto_condiciones}` | público | 201 `{access_token, expira_en, minutos}` · 400 sin aceptar · 404 no es exhibición · 409 ocupada · 429 límite por IP |
 | `GET /api/invitado/sesion` · `DELETE /api/invitado/sesion` | invitado | 200 · 204 (libera y DETIENE la unidad) |
-| `POST /api/ws/ticket` `{id_vehiculo}` | quien pueda MONITOREAR la unidad (incl. anónimo en transición) | 200 `{ticket, vigencia_s: 30}` · 401 · 403 · 404 · 409 |
+| `POST /api/ws/ticket` `{id_vehiculo}` | quien pueda MONITOREAR la unidad (incl. anónimo en transición) | 200 `{ticket, vigencia_s: 600}` (configurable con `WS_TICKET_SEGUNDOS`) · 401 · 403 · 404 · 409 |
 | `POST /api/admin/unidades/{id}/token-dispositivo` | admin | 201 `{token}` (se muestra una vez; se guarda su SHA-256) · 404 |
 
 **Seguridad física de las demos** (tres capas): la API valida al guardar y otra vez al ejecutar (límites del modelo, tope por comando, 100 ms ≤ paso, pausa ≤ 10 s, demo ≤ 120 s, códigos 1–12); la base tiene CHECK de 10 s (V004); el firmware rechaza pasos fuera de 100–10 000 ms.
@@ -77,7 +77,7 @@
 **Invitados:** reserva de `INVITADO_MINUTOS` (5) con exclusividad garantizada por la base (UNIQUE sobre la reserva abierta). Termina y **DETIENE la unidad** al pulsar «Terminar prueba», al vencer (vigilante cada 5 s) o si el invitado se desconecta más de 15 s. Límite de `INVITADO_RESERVAS_POR_IP` (3) cada 15 min.
 
 **WSS por unidad:**
-- Navegador: pide un ticket de un solo uso (30 s) con su token y abre `/ws/vehiculos/{id}?ticket=…`; el token de sesión nunca va en la URL. Sin ticket solo entra un anónimo donde la regla lo permita (transición, unidad sin comprador). Rechazo: cierre **4401**.
+- Navegador: pide un ticket de un solo uso (10 min por omisión, `WS_TICKET_SEGUNDOS`) con su token y abre `/ws/vehiculos/{id}?ticket=…`; el token de sesión nunca va en la URL. Sin ticket solo entra un anónimo donde la regla lo permita (transición, unidad sin comprador). Rechazo: cierre **4401**.
 - Cada 15 s todas las conexiones pasan otra vez por la regla con datos frescos: logout, cambio de rol, fin de asignación, retiro de soporte o fin de reserva cierran el canal con **4403**.
 - ESP8266: cabecera `X-Dispositivo-Token` (o `?token=`), comparada con SHA-256 en tiempo constante. Un observador ya no puede hacerse pasar por el carrito ni desplazarlo.
 

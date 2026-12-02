@@ -122,7 +122,7 @@ class TicketsTests(unittest.TestCase):
 
     def test_vencido(self):
         t = acceso_wss.emitir_ticket(Actor("usuario", USER_A), 2)
-        with patch.object(acceso_wss.time, "monotonic", return_value=time.monotonic() + 31):
+        with patch.object(acceso_wss.time, "monotonic", return_value=time.monotonic() + acceso_wss.TICKET_VIGENCIA_S + 1):
             self.assertIsNone(acceso_wss.consumir_ticket(t, 2))
 
     def test_token_de_dispositivo(self):

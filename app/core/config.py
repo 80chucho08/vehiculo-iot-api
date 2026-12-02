@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -42,6 +43,10 @@ class Settings(BaseSettings):
     # Con False, una unidad SIN token registrado todavía puede conectar (firmware sin actualizar);
     # una unidad CON token registrado siempre exige el correcto.
     dispositivo_token_obligatorio: bool = False
+    # Vigencia del ticket de un solo uso para abrir el WSS de observador (POST /api/ws/ticket).
+    # 600 s = 10 min: da tiempo de compartir la URL con un observador externo (p. ej. Postman).
+    # El ticket sigue siendo de un solo uso y solo para la unidad pedida. Se ajusta con WS_TICKET_SEGUNDOS.
+    ws_ticket_segundos: int = Field(600, ge=10, le=3600)
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",

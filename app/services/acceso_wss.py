@@ -1,7 +1,7 @@
 """Acceso al WebSocket por unidad (Etapa 8).
 
 Navegador: el WebSocket del navegador no puede mandar la cabecera Authorization, así que primero
-pide por REST (con su token) un TICKET de un solo uso válido 30 s para UNA unidad, y abre
+pide por REST (con su token) un TICKET de un solo uso (10 min por omisión) para UNA unidad, y abre
 wss://…/ws/vehiculos/{id}?ticket=…  El ticket ya lleva el actor autorizado; nunca se pone el token
 de sesión en la URL (quedaría en logs).
 
@@ -33,7 +33,7 @@ from app.services.autorizacion import ANONIMO, Accion, Actor, evaluar
 
 logger = logging.getLogger(__name__)
 
-TICKET_VIGENCIA_S = 30
+TICKET_VIGENCIA_S = settings.ws_ticket_segundos  # 600 s por omisión (WS_TICKET_SEGUNDOS)
 CIERRE_SIN_CREDENCIAL = 4401
 CIERRE_REVOCADO = 4403
 

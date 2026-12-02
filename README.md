@@ -159,7 +159,7 @@ Al conectarse al WebSocket, los clientes declaran su función usando query param
 | **Observador** | `?rol=observador` *(por defecto)* | Usado por **interfaces web o paneles de supervisión**. Recibe notificaciones de estado y eventos en tiempo real. En la ruta alterna (sin dispositivo), recibe los mensajes `comando_individual` para pruebas y simulación sin requerir flags adicionales. |
 | **Observador (Compatibilidad)** | `?rol=observador&recibir_comandos=1` | Parámetro aceptado por compatibilidad histórica; ya no es necesario para recibir comandos en la ruta alterna. |
 
-**Credenciales del canal (4.3):** el navegador pide primero `POST /api/ws/ticket` con su token y abre `?ticket=…` (un solo uso, 30 s); el token de sesión nunca va en la URL. El ESP8266 envía la cabecera `X-Dispositivo-Token` (o `?token=`), generada en ADMINISTRACIÓN → Inventario → Token ESP. Cada 15 s las conexiones se revalidan: si se pierde el permiso, se cierran con `4403`.
+**Credenciales del canal (4.3):** el navegador pide primero `POST /api/ws/ticket` con su token y abre `?ticket=…` (un solo uso, 10 min por omisión; `WS_TICKET_SEGUNDOS`); el token de sesión nunca va en la URL. El ESP8266 envía la cabecera `X-Dispositivo-Token` (o `?token=`), generada en ADMINISTRACIÓN → Inventario → Token ESP. Cada 15 s las conexiones se revalidan: si se pierde el permiso, se cierran con `4403`.
 
 **Dispositivo compartido (V009):** si una unidad tiene `id_unidad_fisica`, la API manda sus órdenes al ESP8266 de esa otra unidad reescribiendo `id_vehiculo` (el firmware solo acepta el suyo), y avisa `dispositivo_estado` a los observadores de todas las unidades que lo comparten. Se configura en Inventario → Editar → «Dispositivo (ESP8266)».
 

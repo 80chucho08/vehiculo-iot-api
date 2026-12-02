@@ -18,7 +18,7 @@ class TicketEntrada(BaseModel):
 
 @router.post("/ticket", responses={401: {}, 403: {}, 404: {}, 409: {}})
 def pedir_ticket(datos: TicketEntrada, request: Request, actor: Actor = Depends(actor_actual)) -> dict:
-    """Ticket de un solo uso (30 s) para wss://…/ws/vehiculos/{id}?ticket=…
+    """Ticket de un solo uso (vigencia: WS_TICKET_SEGUNDOS, 600 s por omisión) para wss://…/ws/vehiculos/{id}?ticket=…
 
     Exige el mismo permiso que GET /estado (MONITOREAR): el canal publica estado y movimientos.
     """
